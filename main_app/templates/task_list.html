@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>Project Tasks</h1>
+
+{% for task in tasks %}
+<p>{{task.task_name}}</p>
+<a href="/tasks/{{task.id}}/">See Details</a>
+<form action="/tasks/{{task.id}}/delete/" method="post">
+    {% csrf_token %}
+    <button>Delete</button>
+</form>
+
+{%empty%}
+<p>Empty Tasks</p>
+{% endfor %}
+{% endblock content %}

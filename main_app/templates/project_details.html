@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+
+
+{% block content %}
+<h1>Project Details</h1>
+<p>{{project.name}}</p>
+<p>{{project.description}}</p>
+<p>{{project.current_project}}</p>
+{% comment %} <p>{{project.current_project}}</p> {% endcomment %}
+<p>{{project.priority}}</p>
+<p>{{project.date}}</p>
+<a href="/projects/{{project.id}}/tasks/">See Tasks</a>
+<a href="/projects/{{project.id}}/create/">Create Task</a>
+<a href="/projects/{{project.id}}/edit">Edit Project</a>
+<form action="/projects/{{project.id}}/delete">
+    {% csrf_token %}
+    <button>Delete Project</button>
+</form>
+{% endblock content %}
